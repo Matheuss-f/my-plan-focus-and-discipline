@@ -1,16 +1,27 @@
-import { ContainerMenu } from './styles';
+import {
+  IconMounatin,
+  SubtitleSidebar,
+  TitleSidebar,
+} from '../listTasks/styles';
+import MenuItem from '../menuItem';
+import { ContainerMenu, ContainerMenuItens, ContainerTitle } from './styles';
 
 type SidebarProps = {
   text: string;
 };
 
-function Sidebar({ text }: SidebarProps) {
+function Sidebar() {
   return (
-    <>
-      <ContainerMenu>
-        <h1>{text}</h1>
-      </ContainerMenu>
-    </>
+    <ContainerMenu>
+      <ContainerTitle>
+        <IconMounatin alt="icon-mountain" />
+        <TitleSidebar>Meu Plano</TitleSidebar>
+        <SubtitleSidebar>Organize sua vida</SubtitleSidebar>
+      </ContainerTitle>
+      <ContainerMenuItens>
+        <MenuItem icon="teste" text="Tarefas" />
+      </ContainerMenuItens>
+    </ContainerMenu>
   );
 }
 

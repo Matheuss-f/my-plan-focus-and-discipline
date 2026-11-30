@@ -1,4 +1,4 @@
-import ListTasks from '../../components/ListTasks';
+import ListTasks from '../../components/listTasks';
 import SideBar from '../../components/sidebar';
 import { ContainerBackground, ContainerMyPlan } from './styles';
 
@@ -7,7 +7,7 @@ function Home() {
     <>
       <ContainerBackground>
         <ContainerMyPlan>
-          <SideBar text="Sidebar" />
+          <SideBar />
           <ListTasks text="ListTasks" />
         </ContainerMyPlan>
       </ContainerBackground>

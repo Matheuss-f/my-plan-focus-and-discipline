@@ -1,4 +1,10 @@
-import { ContainerListTasks } from './styles';
+import MenuItem from '../menuItem';
+import {
+  ContainerListTasks,
+  IconMounatin,
+  SubtitleSidebar,
+  TitleSidebar,
+} from './styles';
 
 type ListTasksProps = {
   text: string;
@@ -7,6 +13,7 @@ type ListTasksProps = {
 function ListTasks({ text }: ListTasksProps) {
   return (
     <ContainerListTasks>
+      <MenuItem text="Tsadas" icon="./icon.png" />
       <h1>{text}</h1>
     </ContainerListTasks>
   );
