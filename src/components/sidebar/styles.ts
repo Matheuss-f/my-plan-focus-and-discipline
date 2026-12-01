@@ -1,17 +1,24 @@
 import styled from 'styled-components';
+import { theme } from '../../styles/theme';
 
-export const ContainerMenu = styled.div`
-  width: 500px;
-  height: 500px;
-  background-color: red;
+export const ContainerSidebar = styled.div`
+  width: 20vw;
+  height: 80vh;
+  border-radius: 15px 15px 0 0;
+  background-color: ${theme.colors.secondary};
+  opacity: 97%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
 `;
 
 export const ContainerTitle = styled.div`
-  height: 80px;
-  background-color: pink;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 `;
 
-export const ContainerMenuItens = styled.div`
-  height: 80px;
-  background-color: pink;
+export const ContainerSidebarItens = styled.div`
+  width: 100%;
 `;

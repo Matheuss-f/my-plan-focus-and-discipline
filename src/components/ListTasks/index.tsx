@@ -13,7 +13,7 @@ type ListTasksProps = {
 function ListTasks({ text }: ListTasksProps) {
   return (
     <ContainerListTasks>
-      <MenuItem text="Tsadas" icon="./icon.png" />
+      {/* <MenuItem text="Tsadas" icon="./icon.png" /> */}
       <h1>{text}</h1>
     </ContainerListTasks>
   );
