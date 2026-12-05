@@ -1,7 +1,25 @@
 import styled from 'styled-components';
+import { theme } from '../../styles/theme';
 
-export const ContainerMenu = styled.div`
-  width: 500px;
-  height: 500px;
-  background-color: red;
+export const ContainerSidebar = styled.div`
+  width: 15vw;
+  height: 80vh;
+  border-radius: 15px 15px 0 0;
+  background-color: ${theme.colors.secondary};
+  opacity: 97%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.2rem;
+`;
+
+export const ContainerTitle = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+`;
+
+export const ContainerSidebarItens = styled.div`
+  width: 100%;
+  margin-top: 2rem;
 `;
