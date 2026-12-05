@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { theme } from '../../styles/theme';
 
 export const ContainerSidebar = styled.div`
-  width: 20vw;
+  width: 15vw;
   height: 80vh;
   border-radius: 15px 15px 0 0;
   background-color: ${theme.colors.secondary};
@@ -10,7 +10,7 @@ export const ContainerSidebar = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px;
+  padding: 1.2rem;
 `;
 
 export const ContainerTitle = styled.div`
@@ -21,4 +21,5 @@ export const ContainerTitle = styled.div`
 
 export const ContainerSidebarItens = styled.div`
   width: 100%;
+  margin-top: 2rem;
 `;

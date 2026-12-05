@@ -9,7 +9,7 @@ export const ContainerMenu = styled.button<ContainerMenuProps>`
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 10px;
+  gap: 1rem;
   background: ${({ $active }) =>
     $active
       ? 'linear-gradient(135deg, #2563EB 0%, transparent 100%)'
@@ -17,13 +17,14 @@ export const ContainerMenu = styled.button<ContainerMenuProps>`
   color: ${({ $active }) =>
     $active ? theme.colors.white : theme.colors.textGray};
   border-radius: 15px;
-  height: 45px;
+  height: 8vh;
   border: none;
+  padding-left: 1.2rem;
 `;
 
 export const Icon = styled.img``;
 
 export const TextItem = styled.p`
   color: ${theme.colors.white};
-  font-size: 20px;
+  font-size: 1rem;
 `;
