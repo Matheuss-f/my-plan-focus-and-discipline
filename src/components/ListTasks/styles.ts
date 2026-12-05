@@ -2,22 +2,24 @@ import styled from 'styled-components';
 import { theme } from '../../styles/theme';
 
 export const ContainerListTasks = styled.div`
-  width: 500px;
-  height: 500px;
-  background-color: blue;
+  width: 55vw;
+  height: 70vh;
+  background-color: ${theme.colors.white};
+  opacity: 95%;
+  margin-top: 3.6rem;
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 `;
 
-export const IconMounatin = styled.img`
-  width: 90px;
+export const ContainerAddNewTask = styled.div`
+  width: 100%;
 `;
 
-export const TitleSidebar = styled.p`
-  color: ${theme.colors.white};
-  font-size: 25px;
-  font-weight: bold;
-`;
-
-export const SubtitleSidebar = styled.p`
-  color: ${theme.colors.white};
-  font-size: 15px;
+export const ContainerFilters = styled.div`
+  width: 100%;
+  display: flex;
+  gap: 0.5rem;
 `;

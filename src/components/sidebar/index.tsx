@@ -1,16 +1,14 @@
-import {
-  IconMounatin,
-  SubtitleSidebar,
-  TitleSidebar,
-} from '../listTasks/styles';
 import MenuItem from '../menuItem';
 import {
   ContainerSidebar,
   ContainerSidebarItens,
   ContainerTitle,
+  IconMounatin,
+  SubtitleSidebar,
+  TitleSidebar,
 } from './styles';
 import MountainIcon from '../../assets/moutain-icon.png';
-import CheckBoxIcon from '@mui/icons-material/CheckBox';
+import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
 import { useState } from 'react';
 
 type SidebarProps = {
@@ -33,7 +31,7 @@ function Sidebar() {
       </ContainerTitle>
       <ContainerSidebarItens>
         <MenuItem
-          icon={CheckBoxIcon}
+          icon={AssignmentOutlinedIcon}
           text="Tarefas"
           isActive={isActive}
           onSelectItem={selectItem}
