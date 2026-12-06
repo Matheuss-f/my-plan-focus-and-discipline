@@ -7,7 +7,7 @@ function Home() {
     <ContainerBackground>
       <ContainerMyPlan>
         <SideBar />
-        <ListTasks text="ListTasks" />
+        <ListTasks />
       </ContainerMyPlan>
     </ContainerBackground>
   );
