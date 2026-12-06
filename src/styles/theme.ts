@@ -6,6 +6,7 @@ export const theme = {
   colors: {
     primary: '#2563EB',
     secondary: '#1B2438',
+    opacityButton: '#1e4eb8',
 
     background: '#F8F9FC',
     white: '#FFFFFF',

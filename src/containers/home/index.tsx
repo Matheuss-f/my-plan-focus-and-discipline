@@ -4,14 +4,12 @@ import { ContainerBackground, ContainerMyPlan } from './styles';
 
 function Home() {
   return (
-    <>
-      <ContainerBackground>
-        <ContainerMyPlan>
-          <SideBar />
-          <ListTasks text="ListTasks" />
-        </ContainerMyPlan>
-      </ContainerBackground>
-    </>
+    <ContainerBackground>
+      <ContainerMyPlan>
+        <SideBar />
+        <ListTasks text="ListTasks" />
+      </ContainerMyPlan>
+    </ContainerBackground>
   );
 }
 

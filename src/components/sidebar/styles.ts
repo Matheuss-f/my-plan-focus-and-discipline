@@ -23,3 +23,29 @@ export const ContainerSidebarItens = styled.div`
   width: 100%;
   margin-top: 2rem;
 `;
+
+export const IconMounatin = styled.img`
+  width: 90px;
+`;
+
+export const TitleSidebar = styled.p`
+  color: ${theme.colors.white};
+  font-size: 25px;
+  font-weight: bold;
+`;
+
+export const SubtitleSidebar = styled.p`
+  color: ${theme.colors.white};
+  font-size: 15px;
+`;
+
+export const DisciplineImage = styled.img`
+  width: 90%;
+`;
+
+export const ContainerDisciplineImg = styled.div`
+  margin-top: 6rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+`;
