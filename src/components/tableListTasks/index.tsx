@@ -7,7 +7,7 @@ import Paper from '@mui/material/Paper';
 import Checkbox from '@mui/material/Checkbox';
 import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { TasksContext } from '../../contexts/tasksContext';
 import { theme } from '../../styles/theme';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -16,6 +16,15 @@ import { DeleteButton } from './styles';
 
 function TableListTasks() {
   const { dataTable } = useContext(TasksContext)!;
+  const [checkedTasks, setCheckedTasks] = useState<string[]>([]);
+
+  const onCheck = (id: string) => {
+    setCheckedTasks((prevTasks) =>
+      prevTasks.includes(id)
+        ? prevTasks.filter((taskId) => taskId !== id)
+        : [...prevTasks, id],
+    );
+  };
 
   return (
     <TableContainer
@@ -54,9 +63,22 @@ function TableListTasks() {
                 <Checkbox
                   icon={<RadioButtonUncheckedIcon />}
                   checkedIcon={<CheckCircleIcon />}
+                  onChange={() => onCheck(row.id)}
+                  checked={checkedTasks.includes(row.id)}
                 />
               </TableCell>
-              <TableCell component="th" scope="row">
+              <TableCell
+                component="th"
+                scope="row"
+                sx={{
+                  textDecoration: checkedTasks.includes(row.id)
+                    ? 'line-through'
+                    : 'none',
+                  color: checkedTasks.includes(row.id)
+                    ? `${theme.colors.textGray}`
+                    : `${theme.colors.text}`,
+                }}
+              >
                 {row.taskName}
               </TableCell>
               <TableCell align="right">{row.taskCategories}</TableCell>
