@@ -40,7 +40,15 @@ function TableListTasks() {
           {dataTable.map((row) => (
             <TableRow
               key={row.taskName}
-              sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+              sx={{
+                '&:last-child td, &:last-child th': { border: 0 },
+                '&:nth-of-type(odd)': {
+                  backgroundColor: '#FFFFFF',
+                },
+                '&:nth-of-type(even)': {
+                  backgroundColor: '#F3F4F6',
+                },
+              }}
             >
               <TableCell padding="checkbox">
                 <Checkbox

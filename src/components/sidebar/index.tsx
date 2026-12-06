@@ -6,21 +6,28 @@ import {
   IconMounatin,
   SubtitleSidebar,
   TitleSidebar,
+  DisciplineImage,
+  ContainerDisciplineImg,
 } from './styles';
 import MountainIcon from '../../assets/moutain-icon.png';
 import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined';
-import { useState } from 'react';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+import { useEffect, useState } from 'react';
+import DisciplineIcon from '../../assets/discipline_icon.png';
 
-type SidebarProps = {
-  text: string;
-};
+export type SidbarItensProps = 'tarefas' | 'rotina';
 
 function Sidebar() {
-  const [isActive, setIsActive] = useState<boolean>(false);
+  const [itemSelected, setItemSelected] = useState<SidbarItensProps>('tarefas');
 
-  const selectItem = () => {
-    setIsActive(!isActive);
+  const selectItem = (menuItemSelected: SidbarItensProps) => {
+    if (menuItemSelected === 'tarefas') setItemSelected('tarefas');
+    if (menuItemSelected === 'rotina') setItemSelected('rotina');
   };
+
+  useEffect(() => {
+    setItemSelected('tarefas');
+  }, []);
 
   return (
     <ContainerSidebar>
@@ -33,10 +40,19 @@ function Sidebar() {
         <MenuItem
           icon={AssignmentOutlinedIcon}
           text="Tarefas"
-          isActive={isActive}
-          onSelectItem={selectItem}
+          isActive={itemSelected === 'tarefas'}
+          onSelectItem={() => selectItem('tarefas')}
+        />
+        <MenuItem
+          icon={CalendarMonthOutlinedIcon}
+          text="Rotina"
+          isActive={itemSelected === 'rotina'}
+          onSelectItem={() => selectItem('rotina')}
         />
       </ContainerSidebarItens>
+      <ContainerDisciplineImg>
+        <DisciplineImage src={DisciplineIcon} />
+      </ContainerDisciplineImg>
     </ContainerSidebar>
   );
 }

@@ -38,3 +38,14 @@ export const SubtitleSidebar = styled.p`
   color: ${theme.colors.white};
   font-size: 15px;
 `;
+
+export const DisciplineImage = styled.img`
+  width: 90%;
+`;
+
+export const ContainerDisciplineImg = styled.div`
+  margin-top: 6rem;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+`;

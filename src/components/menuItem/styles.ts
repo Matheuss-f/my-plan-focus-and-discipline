@@ -20,6 +20,7 @@ export const ContainerMenu = styled.button<ContainerMenuProps>`
   height: 8vh;
   border: none;
   padding-left: 1.2rem;
+  cursor: pointer;
 `;
 
 export const Icon = styled.img``;
