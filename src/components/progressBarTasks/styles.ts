@@ -63,6 +63,6 @@ export const ProgressBarFill = styled.div`
       transparent
     );
 
-    animation: ${shimmer} 7s ease-in-out infinite;
+    animation: ${shimmer} 5s ease-in-out infinite;
   }
 `;
