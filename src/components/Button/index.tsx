@@ -4,7 +4,7 @@ import type { ElementType } from 'react';
 type ButtonSize = 'small' | 'medium' | 'large';
 
 type ButtonProps = {
-  icon: ElementType;
+  icon?: ElementType;
   textButton: string;
   size?: ButtonSize;
   disable: boolean;
@@ -27,7 +27,7 @@ function Button({
       $animationIcon={animationIcon}
       onClick={onClickButton}
     >
-      <Icon />
+      {Icon && <Icon />}
       <TextButton>{textButton}</TextButton>
     </ContainerButton>
   );
