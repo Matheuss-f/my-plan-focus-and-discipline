@@ -23,3 +23,28 @@ export const ContainerFilters = styled.div`
   display: flex;
   gap: 0.5rem;
 `;
+
+export const ContainerTableListTasks = styled.div`
+  width: 100%;
+`;
+
+export const ContainerProgressingTasks = styled.div`
+  width: 100%;
+  background-color: ${theme.colors.textGray};
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+`;
+
+export const ContainerTrophy = styled.div`
+  width: 10%;
+  height: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+
+export const TrophyIcon = styled.img`
+  width: 2.5rem;
+  height: 2.2rem;
+`;

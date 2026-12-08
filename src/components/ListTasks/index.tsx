@@ -1,22 +1,30 @@
-import Button from '../Button';
+import Button from '../button';
 import TableListTasks from '../tableListTasks';
 import {
   ContainerListTasks,
   ContainerAddNewTask,
   ContainerFilters,
+  ContainerTableListTasks,
+  ContainerProgressingTasks,
+  ContainerTrophy,
+  TrophyIcon,
 } from './styles';
 import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
 import FormatListBulletedOutlinedIcon from '@mui/icons-material/FormatListBulletedOutlined';
 import AccessTimeOutlinedIcon from '@mui/icons-material/AccessTimeOutlined';
 import CheckOutlinedIcon from '@mui/icons-material/CheckOutlined';
+import TrophyImg from '../../assets/trophy-icon.png';
 import { useEffect, useState, useContext } from 'react';
 import { TasksContext } from '../../contexts/tasksContext';
+import ProgressBarTasks from '../progressBarTasks';
+import { AddTaskModalContext } from '../../contexts/AddTaskModalContext';
 
 type FilterProps = 'todas' | 'pendentes' | 'concluídas';
 
 function ListTasks() {
   const [disableButton, setDisableButton] = useState<FilterProps>('todas');
   const { dataTable } = useContext(TasksContext)!;
+  const { setIsOpenAddTaskModal } = useContext(AddTaskModalContext)!;
 
   const filterTable = (typeFilter: FilterProps) => {
     if (typeFilter === 'todas') {
@@ -41,8 +49,7 @@ function ListTasks() {
           icon={AddOutlinedIcon}
           textButton={'Adicionar nova tarefa'}
           animationIcon
-          onClickButton={() => console.log('clicou')}
-          disable={true}
+          onClickButton={() => setIsOpenAddTaskModal(true)}
         />
       </ContainerAddNewTask>
       <ContainerFilters>
@@ -50,7 +57,7 @@ function ListTasks() {
           icon={FormatListBulletedOutlinedIcon}
           textButton={`Todas (${dataTable.length})`}
           size="small"
-          disable={disableButton === 'todas'}
+          active={disableButton === 'todas'}
           onClickButton={() => filterTable('todas')}
         />
         <Button
@@ -59,7 +66,7 @@ function ListTasks() {
             dataTable.filter((data) => data.taskStatus === 'Pendente').length
           })`}
           size="small"
-          disable={disableButton === 'pendentes'}
+          active={disableButton === 'pendentes'}
           onClickButton={() => filterTable('pendentes')}
         />
         <Button
@@ -68,13 +75,19 @@ function ListTasks() {
             dataTable.filter((data) => data.taskStatus === 'Concluída').length
           })`}
           size="small"
-          disable={disableButton === 'concluídas'}
+          active={disableButton === 'concluídas'}
           onClickButton={() => filterTable('concluídas')}
         />
       </ContainerFilters>
-      <div>
+      <ContainerTableListTasks>
         <TableListTasks />
-      </div>
+      </ContainerTableListTasks>
+      <ContainerProgressingTasks>
+        <ContainerTrophy>
+          <TrophyIcon src={TrophyImg} />
+        </ContainerTrophy>
+        <ProgressBarTasks />
+      </ContainerProgressingTasks>
     </ContainerListTasks>
   );
 }
