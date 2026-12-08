@@ -5,6 +5,7 @@ type ButtonStyleProps = {
   $size: 'small' | 'medium' | 'large';
   $animationIcon: boolean;
   disabled: boolean;
+  $active: boolean;
 };
 
 const sizes = {
@@ -14,10 +15,10 @@ const sizes = {
 };
 
 export const ContainerButton = styled.button<ButtonStyleProps>`
-  background-color: ${({ disabled }) =>
-    disabled ? theme.colors.primary : theme.colors.textGray};
-  color: ${({ disabled }) =>
-    disabled ? theme.colors.white : theme.colors.secondary};
+  background-color: ${({ $active }) =>
+    $active ? theme.colors.primary : theme.colors.textGray};
+  color: ${({ $active }) =>
+    $active ? theme.colors.white : theme.colors.secondary};
   font-weight: bold;
   display: flex;
   align-items: center;

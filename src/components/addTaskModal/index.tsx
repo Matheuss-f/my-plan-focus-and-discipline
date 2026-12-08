@@ -11,7 +11,8 @@ import {
 import Button from '../button';
 import Input from '../input';
 import type { SelectChangeEvent } from '@mui/material/Select';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
+import { AddTaskModalContext } from '../../contexts/AddTaskModalContext';
 
 type TaskCategories =
   | 'Selecione uma categoria'
@@ -21,6 +22,9 @@ type TaskCategories =
   | 'Lazer';
 
 function AddTaskModal() {
+  const { isOpenAddTaskModal, setIsOpenAddTaskModal } =
+    useContext(AddTaskModalContext)!;
+
   const [taskCategories, setTaskCategories] = useState<TaskCategories>(
     'Selecione uma categoria',
   );
@@ -51,7 +55,7 @@ function AddTaskModal() {
     setTaskCategories(event.target.value as TaskCategories);
   };
   return (
-    <Modal open>
+    <Modal open={isOpenAddTaskModal}>
       <ContainerModal>
         <ContainerTitle>
           <ModalTitle>Nova Tarefa</ModalTitle>
@@ -77,8 +81,8 @@ function AddTaskModal() {
         <ContainerButton>
           <Button
             textButton="Cancelar"
-            onClickButton={() => console.log('clicou cancelar')}
-            disable={true}
+            onClickButton={() => setIsOpenAddTaskModal(false)}
+            disable={false}
           />
           <Button
             textButton="Criar tarefa"

@@ -7,7 +7,8 @@ type ButtonProps = {
   icon?: ElementType;
   textButton: string;
   size?: ButtonSize;
-  disable: boolean;
+  disable?: boolean;
+  active?: boolean;
   animationIcon?: boolean;
   onClickButton: () => void;
 };
@@ -17,6 +18,7 @@ function Button({
   textButton,
   size = 'medium',
   disable = false,
+  active = true,
   animationIcon = false,
   onClickButton,
 }: ButtonProps) {
@@ -24,6 +26,7 @@ function Button({
     <ContainerButton
       $size={size}
       disabled={disable}
+      $active={active}
       $animationIcon={animationIcon}
       onClick={onClickButton}
     >
